@@ -3,9 +3,10 @@ Core Assistant Module
 """
 
 from datetime import datetime
+from modules.calculator import Calculator
 
 
-class Assistant:
+class MAHEEAssistant:
     """
     Main Assistant class.
 
@@ -21,6 +22,7 @@ class Assistant:
         self.name = "MAHEE"
         self.version = "0.1 Alpha"
         self.running = True
+        self.calculator = Calculator()
 
     def startup_banner(self):
 
@@ -78,6 +80,14 @@ class Assistant:
 
             today = datetime.now().strftime("%d-%m-%Y")
             print(today)
+
+        elif command.startswith("calculate"):
+
+            expression = command.replace("calculate", "").strip()
+
+            result = self.calculator.calculate(expression)
+
+            print(result)
 
         elif command == "exit":
 

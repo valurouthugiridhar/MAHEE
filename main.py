@@ -6,7 +6,7 @@ Author  : Tony Stark
 ==========================================
 """
 
-from core.assistant import Assistant
+from core.assistant import MAHEEAssistant
 
  
 def main():
@@ -15,9 +15,11 @@ def main():
     Creates and starts the assistant.
     """
 
-    assistant = Assistant()
+    assistant = MAHEEAssistant()
     assistant.start()
 
 
 if __name__ == "__main__":
     main()
+
+
