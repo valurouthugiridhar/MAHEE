@@ -4,7 +4,7 @@ Core Assistant Module
 
 from datetime import datetime
 from modules.calculator import Calculator
-
+from modules.memory import Memory
 
 class MAHEEAssistant:
     """
@@ -23,6 +23,7 @@ class MAHEEAssistant:
         self.version = "0.1 Alpha"
         self.running = True
         self.calculator = Calculator()
+        self.memory = Memory()
 
     def startup_banner(self):
 
@@ -93,7 +94,39 @@ class MAHEEAssistant:
 
             print("Shutting down MAHEE...")
             self.running = False
+        elif command.startswith("remember"):
 
+            text = command.replace("remember", "", 1).strip()
+
+            if "=" in text:
+
+                key, value = text.split("=", 1)
+
+                response = self.memory.remember(
+                    key.strip(),
+                    value.strip()
+                )
+
+                print(response)
+
+            else:
+
+                print("Use this format:")
+                print("remember key = value")
+
+        elif command.startswith("recall"):
+
+            key = command.replace("recall", "", 1).strip()
+
+            value = self.memory.recall(key)
+
+            if value:
+
+                print(f"{key} = {value}")
+
+            else:
+
+                print("I don't know that yet.")        
         else:
 
             print("Sorry, I don't understand that command.")
