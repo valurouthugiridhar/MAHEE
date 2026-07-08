@@ -6,6 +6,7 @@ from datetime import datetime
 from modules.calculator import Calculator
 from modules.memory import Memory
 from core.parser import CommandParser
+from core.logger import Logger
 
 class MAHEEAssistant:
     """
@@ -17,7 +18,13 @@ class MAHEEAssistant:
     - Receiving commands
     - Handling simple built-in commands
     """
+    def speak(self, message):
 
+        print(f"MAHEE : {message}")
+
+        self.logger.write("MAHEE", message)
+
+        
     def __init__(self):
 
         self.name = "MAHEE"
@@ -26,6 +33,7 @@ class MAHEEAssistant:
         self.calculator = Calculator()
         self.memory = Memory()
         self.parser = CommandParser(self)
+        self.logger = Logger()
 
     def startup_banner(self):
 
@@ -88,5 +96,6 @@ class MAHEEAssistant:
         while self.running:
 
             command = input("You : ")
+            self.logger.write("USER", command)
 
             self.process_command(command)
