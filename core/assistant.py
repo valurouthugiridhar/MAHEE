@@ -1,0 +1,101 @@
+"""
+Core Assistant Module
+"""
+
+from datetime import datetime
+
+
+class Assistant:
+    """
+    Main Assistant class.
+
+    Responsible for:
+    - Starting MAHEE
+    - Greeting the user
+    - Receiving commands
+    - Handling simple built-in commands
+    """
+
+    def __init__(self):
+
+        self.name = "MAHEE"
+        self.version = "0.1 Alpha"
+        self.running = True
+
+    def startup_banner(self):
+
+        print("=" * 60)
+        print(f"{self.name} Personal Assistant")
+        print(f"Version : {self.version}")
+        print("=" * 60)
+
+    def greet(self):
+
+        hour = datetime.now().hour
+
+        if hour < 12:
+            greeting = "Good Morning"
+
+        elif hour < 18:
+            greeting = "Good Afternoon"
+
+        else:
+            greeting = "Good Evening"
+
+        print(f"\n{greeting}!")
+        print("I am MAHEE.")
+        print("How can I help you today?\n")
+
+    def help(self):
+
+        print("\nAvailable Commands")
+        print("--------------------------")
+        print("hello")
+        print("help")
+        print("time")
+        print("date")
+        print("exit")
+        print()
+
+    def process_command(self, command):
+
+        command = command.lower().strip()
+
+        if command == "hello":
+
+            print("Hello!")
+
+        elif command == "help":
+
+            self.help()
+
+        elif command == "time":
+
+            current_time = datetime.now().strftime("%I:%M:%S %p")
+            print(current_time)
+
+        elif command == "date":
+
+            today = datetime.now().strftime("%d-%m-%Y")
+            print(today)
+
+        elif command == "exit":
+
+            print("Shutting down MAHEE...")
+            self.running = False
+
+        else:
+
+            print("Sorry, I don't understand that command.")
+
+    def start(self):
+
+        self.startup_banner()
+
+        self.greet()
+
+        while self.running:
+
+            command = input("You : ")
+
+            self.process_command(command)
