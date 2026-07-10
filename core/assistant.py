@@ -7,6 +7,8 @@ from modules.calculator import Calculator
 from modules.memory import Memory
 from core.parser import CommandParser
 from core.logger import Logger
+from modules.apps import AppLauncher
+from voice.speaker import Speaker
 
 class MAHEEAssistant:
     """
@@ -23,17 +25,20 @@ class MAHEEAssistant:
         print(f"MAHEE : {message}")
 
         self.logger.write("MAHEE", message)
+        self.speaker.speak(message)
 
-        
+
     def __init__(self):
 
         self.name = "MAHEE"
-        self.version = "0.1 Alpha"
+        self.version = "0.5 Alpha"
         self.running = True
         self.calculator = Calculator()
         self.memory = Memory()
         self.parser = CommandParser(self)
         self.logger = Logger()
+        self.apps = AppLauncher()
+        self.speaker = Speaker()
 
     def startup_banner(self):
 
@@ -55,33 +60,39 @@ class MAHEEAssistant:
         else:
             greeting = "Good Evening"
 
-        print(f"\n{greeting}!")
-        print("I am MAHEE.")
-        print("How can I help you today?\n")
+        self.speak(f"\n{greeting}!")
+        self.speak("I am MAHEE.")
+        self.speak("How can I help you today?\n")
 
     def help(self):
 
-        print("\nAvailable Commands")
-        print("--------------------------")
-        print("hello")
-        print("help")
-        print("time")
-        print("date")
-        print("exit")
-        print()
+        commands = [
+            "Available Commands",
+            "Hello",
+            "Help",
+            "Time",
+            "Date",
+            "Calculate",
+            "Remember",
+            "Recall",
+            "Open",
+            "Exit"
+        ]
+
+        for command in commands:
+            self.speak(command)
 
     def show_time(self):
 
         current_time = datetime.now().strftime("%I:%M:%S %p")
-
-        print(current_time)
+        self.speak(current_time)
 
 
     def show_date(self):
 
         today = datetime.now().strftime("%d-%m-%Y")
 
-        print(today)
+        self.speak(today)
 
     def process_command(self, command):
 

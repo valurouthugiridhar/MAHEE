@@ -20,7 +20,7 @@ class CommandParser:
 
         if command == "hello":
 
-            print("Hello!")
+            self.assistant.speak("Hello!")
 
         # -------------------
         # Help
@@ -54,7 +54,7 @@ class CommandParser:
 
             expression = command.replace("calculate", "").strip()
 
-            print(
+            self.assistant.speak(
                 self.assistant.calculator.calculate(expression)
             )
 
@@ -70,7 +70,7 @@ class CommandParser:
 
                 key, value = text.split("=", 1)
 
-                print(
+                self.assistant.speak(
                     self.assistant.memory.remember(
                         key.strip(),
                         value.strip()
@@ -79,7 +79,7 @@ class CommandParser:
 
             else:
 
-                print("Use: remember key = value")
+                self.assistant.speak("Use: remember key = value")
 
         # -------------------
         # Recall
@@ -93,22 +93,28 @@ class CommandParser:
 
             if value:
 
-                print(f"{key} = {value}")
+                self.assistant.speak(f"{key} = {value}")
 
             else:
 
-                print("I don't know that yet.")
+                self.assistant.speak("I don't know that yet.")
+        elif command.startswith("open"):
 
+            app = command.replace("open", "", 1).strip()
+
+            self.assistant.speak(
+                self.assistant.apps.open_app(app)
+            )
         # -------------------
         # Exit
         # -------------------
 
         elif command == "exit":
 
-            print("Shutting down MAHEE...")
+            self.assistant.speak("Shutting down MAHEE...")
 
             self.assistant.running = False
 
         else:
 
-            print("Sorry, I don't understand.")
+            self.assistant.speak("Sorry, I don't understand.")
