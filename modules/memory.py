@@ -38,8 +38,33 @@ class Memory:
 
         return "I'll remember that."
 
+        
+
+
+
     def recall(self, key):
 
         data = self.load()
 
         return data.get(key)
+
+    def forget(self, key):
+
+            data = self.load()
+
+            if key in data:
+
+                del data[key]
+
+                self.save(data)
+
+                return f"I forgot '{key}'."
+
+            return "I don't know that."
+
+
+    def list_all(self):
+
+        data = self.load()
+
+        return data

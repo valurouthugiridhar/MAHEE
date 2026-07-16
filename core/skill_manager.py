@@ -1,35 +1,34 @@
-"""
-Skill Manager for MAHEE
-"""
-from datetime import datetime
+from skills.assistant_skill import AssistantSkill
+
 
 class SkillManager:
 
     def __init__(self, assistant):
+
         self.assistant = assistant
+
+        self.assistant_skill = AssistantSkill(assistant)
+
     def hello(self):
-        self.assistant.speak("Hello!")
+        self.assistant_skill.hello()
+
     def show_time(self):
-        current_time = datetime.now().strftime("%I:%M:%S %p")
-        self.assistant.speak(current_time)
+        self.assistant_skill.show_time()
 
     def show_date(self):
-        today = datetime.now().strftime("%d-%m-%Y")
-        self.assistant.speak(today)
+        self.assistant_skill.show_date()
+
+    def goodbye(self):
+        self.assistant_skill.goodbye()
+
+    def thanks(self):
+        self.assistant_skill.thanks()
+
+    def show_capabilities(self):
+        self.assistant_skill.show_capabilities()
 
     def help(self):
-        commands = [
-            "Available commands",
-            "Hello",
-            "Help",
-            "Time",
-            "Date",
-            "Calculate",
-            "Remember",
-            "Recall",
-            "Open",
-            "Exit"
-        ]
+        self.show_capabilities()
 
-        for command in commands:
-            self.assistant.speak(command)
+    def identity(self):
+        self.assistant_skill.identity()

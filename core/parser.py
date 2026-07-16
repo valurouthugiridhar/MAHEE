@@ -6,6 +6,35 @@ Routes user commands to the correct module.
 
 class CommandParser:
 
+
+
+    GREETINGS = {
+        "hello",
+        "hi",
+        "hey"
+    }
+
+    FAREWELLS = {
+        "bye",
+        "goodbye"
+    }
+
+    THANKS = {
+        "thanks",
+        "thank you"
+    }
+
+    CAPABILITIES = {
+        "what can you do",
+        "what are your features",
+        "what can i ask you"
+    }
+
+    IDENTITY = {
+        "who are you",
+        "what is your name"
+    }
+
     def __init__(self, assistant):
 
         self.assistant = assistant
@@ -14,16 +43,26 @@ class CommandParser:
 
         command = command.lower().strip()
 
+        
+
         # -------------------
         # Greeting
         # -------------------
 
-        if command == "hello":
+        if command in self.GREETINGS:
             self.assistant.skill_manager.hello()
+
+        elif command in self.CAPABILITIES:
+
+            self.assistant.skill_manager.show_capabilities()
 
         # -------------------
         # Help
         # -------------------
+
+        elif command in self.IDENTITY:
+
+            self.assistant.skill_manager.identity()
 
         elif command == "help":
 
@@ -83,6 +122,8 @@ class CommandParser:
         # -------------------
         # Recall
         # -------------------
+
+        
 
         elif command.startswith("recall"):
 
@@ -146,6 +187,12 @@ class CommandParser:
             self.assistant.speak("Shutting down MAHEE...")
 
             self.assistant.running = False
+
+        elif command in self.FAREWELLS:
+            self.assistant.skill_manager.goodbye()
+
+        elif command in self.THANKS:
+            self.assistant.skill_manager.thanks()
 
         else:
 
