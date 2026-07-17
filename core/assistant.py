@@ -10,6 +10,7 @@ from core.logger import Logger
 from modules.apps import AppLauncher
 from voice.speaker import Speaker
 from core.skill_manager import SkillManager
+from modules.system import SystemModule
 
 class MAHEEAssistant:
     """
@@ -41,6 +42,7 @@ class MAHEEAssistant:
         self.apps = AppLauncher()
         self.speaker = Speaker()
         self.skill_manager = SkillManager(self)
+        self.system = SystemModule()
 
     def startup_banner(self):
 

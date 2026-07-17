@@ -2,7 +2,7 @@
 ==========================================
 MAHEE Personal AI Assistant
 Version : 0.1 Alpha
-Author  : Tony Stark
+Author  : GIRIDHAR
 ==========================================
 """
 

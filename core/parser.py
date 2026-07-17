@@ -194,6 +194,53 @@ class CommandParser:
         elif command in self.THANKS:
             self.assistant.skill_manager.thanks()
 
+        elif command in ("battery", "battery status"):
+
+            self.assistant.skill_manager.battery()
+
+        elif command in (
+            "system info",
+            "computer info",
+            "os info"
+        ):
+
+            self.assistant.skill_manager.system_info()
+
+        elif command in (
+            "uptime",
+            "system uptime",
+            "computer uptime",
+            "how long has the computer been on"
+        ):
+
+            self.assistant.skill_manager.uptime()
+
+        elif command in (
+            "cpu",
+            "cpu usage",
+            "processor usage"
+        ):
+
+            self.assistant.skill_manager.cpu_usage()
+
+        elif command in (
+            "ram",
+            "ram usage",
+            "memory usage"
+        ):
+
+            self.assistant.skill_manager.ram_usage()
+
+        elif command in (
+            "disk",
+            "disk usage",
+            "storage",
+            "storage usage"
+        ):
+
+            self.assistant.skill_manager.disk_usage()
+
         else:
 
             self.assistant.speak("Sorry, I don't understand.")
+

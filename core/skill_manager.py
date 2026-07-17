@@ -1,4 +1,11 @@
 from skills.assistant_skill import AssistantSkill
+"""
+System Skill
+Handles system-related assistant features.
+"""
+
+
+from skills.system_skill import SystemSkill
 
 
 class SkillManager:
@@ -8,6 +15,7 @@ class SkillManager:
         self.assistant = assistant
 
         self.assistant_skill = AssistantSkill(assistant)
+        self.system_skill = SystemSkill(assistant)
 
     def hello(self):
         self.assistant_skill.hello()
@@ -32,3 +40,21 @@ class SkillManager:
 
     def identity(self):
         self.assistant_skill.identity()
+
+    def battery(self):
+        self.system_skill.battery()
+
+    def system_info(self):
+        self.system_skill.system_info()
+
+    def cpu_usage(self):
+        self.system_skill.cpu_usage()
+
+    def ram_usage(self):
+        self.system_skill.ram_usage()
+
+    def disk_usage(self):
+        self.system_skill.disk_usage()
+
+    def uptime(self):
+        self.system_skill.uptime()
