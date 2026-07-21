@@ -1,25 +1,23 @@
 """
-==========================================
 MAHEE Personal AI Assistant
-Version : 0.1 Alpha
-Author  : GIRIDHAR
-==========================================
+
+Application entry point.
+
+Author: Giridhar
+Version: 0.7 Alpha
 """
 
 from core.assistant import MAHEEAssistant
 
- 
+
 def main():
     """
-    Entry point of the program.
+    Entry point of the application.
     Creates and starts the assistant.
     """
-
     assistant = MAHEEAssistant()
     assistant.start()
 
 
 if __name__ == "__main__":
     main()
-
-

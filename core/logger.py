@@ -10,7 +10,11 @@ class Logger:
 
     def __init__(self):
 
-        self.log_file = "logs/conversation.log"
+        from pathlib import Path
+
+        self.log_file = Path("logs") / "conversation.log"
+
+        self.log_file.parent.mkdir(exist_ok=True)
 
     def write(self, speaker, message):
 

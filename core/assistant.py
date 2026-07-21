@@ -11,6 +11,7 @@ from modules.apps import AppLauncher
 from voice.speaker import Speaker
 from core.skill_manager import SkillManager
 from modules.system import SystemModule
+from modules.screenshot import ScreenshotModule
 
 class MAHEEAssistant:
     """
@@ -33,7 +34,7 @@ class MAHEEAssistant:
     def __init__(self):
 
         self.name = "MAHEE"
-        self.version = "0.5 Alpha"
+        self.version = "0.7 Alpha"
         self.running = True
         self.calculator = Calculator()
         self.memory = Memory()
@@ -43,6 +44,7 @@ class MAHEEAssistant:
         self.speaker = Speaker()
         self.skill_manager = SkillManager(self)
         self.system = SystemModule()
+        self.screenshot = ScreenshotModule()
 
     def startup_banner(self):
 
@@ -68,35 +70,7 @@ class MAHEEAssistant:
         self.speak("I am MAHEE.")
         self.speak("How can I help you today?\n")
 
-    def help(self):
 
-        commands = [
-            "Available Commands",
-            "Hello",
-            "Help",
-            "Time",
-            "Date",
-            "Calculate",
-            "Remember",
-            "Recall",
-            "Open",
-            "Exit"
-        ]
-
-        for command in commands:
-            self.speak(command)
-
-    def show_time(self):
-
-        current_time = datetime.now().strftime("%I:%M:%S %p")
-        self.speak(current_time)
-
-
-    def show_date(self):
-
-        today = datetime.now().strftime("%d-%m-%Y")
-
-        self.speak(today)
 
     def process_command(self, command):
 

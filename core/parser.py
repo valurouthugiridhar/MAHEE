@@ -6,6 +6,14 @@ Routes user commands to the correct module.
 
 class CommandParser:
 
+    Screen_shot = {
+        "take screen shot" ,
+        "get me a screenshot" ,
+        "have a screenshot" ,
+        "capture screen" ,
+        "screenshot" ,
+        "save screen" 
+    }
 
 
     GREETINGS = {
@@ -157,7 +165,7 @@ class CommandParser:
         # List Memories
         # -------------------
 
-        elif command == "list memories":
+        elif command == "list memories" :
 
             memories = self.assistant.memory.list_all()
 
@@ -239,6 +247,10 @@ class CommandParser:
         ):
 
             self.assistant.skill_manager.disk_usage()
+
+        elif command in self.Screen_shot :
+
+            self.assistant.skill_manager.take_screenshot()
 
         else:
 

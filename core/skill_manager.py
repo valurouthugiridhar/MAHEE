@@ -6,6 +6,7 @@ Handles system-related assistant features.
 
 
 from skills.system_skill import SystemSkill
+from skills.screenshot_skill import ScreenshotSkill
 
 
 class SkillManager:
@@ -13,7 +14,7 @@ class SkillManager:
     def __init__(self, assistant):
 
         self.assistant = assistant
-
+        self.screenshot_skill = ScreenshotSkill(assistant)
         self.assistant_skill = AssistantSkill(assistant)
         self.system_skill = SystemSkill(assistant)
 
@@ -32,6 +33,9 @@ class SkillManager:
     def thanks(self):
         self.assistant_skill.thanks()
 
+    def take_screenshot(self):
+        self.screenshot_skill.take_screenshot()
+        
     def show_capabilities(self):
         self.assistant_skill.show_capabilities()
 

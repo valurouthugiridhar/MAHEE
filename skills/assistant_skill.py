@@ -14,17 +14,25 @@ class AssistantSkill:
         "Remember information",
         "Recall saved memories",
         "Forget memories",
-        "List all memories",
+        "List saved memories",
         "Open applications",
+        "Open common folders",
+        "Show battery status",
+        "Show system information",
+        "Show CPU usage",
+        "Show RAM usage",
+        "Show disk usage",
+        "Show system uptime",
         "Have basic conversations"
     ]
 
     def show_capabilities(self):
-        response = "I can currently:\n\n"
-        for feature in self.FEATURES:
-            response += f"• {feature}\n"
+        lines = ["I can currently:"]
 
-        self.assistant.speak(response)
+        for feature in self.FEATURES:
+            lines.append(f"• {feature}")
+
+        self.assistant.speak("\n".join(lines))
 
     def identity(self):
         """Introduce MAHEE."""
@@ -56,20 +64,5 @@ class AssistantSkill:
     def thanks(self):
         self.assistant.speak("You're welcome!")
 
-    def help(self):
-
-        commands = [
-            "Available Commands",
-            "Hello",
-            "Help",
-            "Time",
-            "Date",
-            "Calculate",
-            "Remember",
-            "Recall",
-            "Open",
-            "Exit"
-        ]
-
-        for command in commands:
-            self.assistant.speak(command)
+    
+    

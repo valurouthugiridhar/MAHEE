@@ -4,24 +4,26 @@ Stores and retrieves information permanently.
 """
 
 import json
-import os
+from pathlib import Path
 
 
 class Memory:
 
     def __init__(self):
 
-        self.file = "memory/memory.json"
+        self.file = Path("memory") / "memory.json"
 
         # Create the file if it doesn't exist
-        if not os.path.exists(self.file):
+        if not Path.exists(self.file):
             with open(self.file, "w") as f:
                 json.dump({}, f, indent=4)
 
     def load(self):
-
-        with open(self.file, "r") as f:
-            return json.load(f)
+        try:
+            with open(self.file, "r") as f:
+                return json.load(f)
+        except json.JSONDecodeError:
+            return {}
 
     def save(self, data):
 
@@ -50,17 +52,17 @@ class Memory:
 
     def forget(self, key):
 
-            data = self.load()
+        data = self.load()
 
-            if key in data:
+        if key in data:
 
-                del data[key]
+            del data[key]
 
-                self.save(data)
+            self.save(data)
 
-                return f"I forgot '{key}'."
+            return f"I forgot '{key}'."
 
-            return "I don't know that."
+        return "I don't know that."
 
 
     def list_all(self):

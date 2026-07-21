@@ -9,6 +9,7 @@ class Speaker:
 
     def __init__(self):
         print("[VOICE] Initializing engine...")
+        
 
     def speak(self, text):
         try:
@@ -16,6 +17,7 @@ class Speaker:
 
             engine.setProperty("rate", 175)
             engine.setProperty("volume", 1.0)
+            
 
             engine.say(text)
             engine.runAndWait()
