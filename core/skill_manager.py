@@ -7,6 +7,8 @@ Handles system-related assistant features.
 
 from skills.system_skill import SystemSkill
 from skills.screenshot_skill import ScreenshotSkill
+from skills.clipboard_skill import ClipboardSkill
+from skills.webcam_skill import WebcamSkill
 
 
 class SkillManager:
@@ -17,6 +19,8 @@ class SkillManager:
         self.screenshot_skill = ScreenshotSkill(assistant)
         self.assistant_skill = AssistantSkill(assistant)
         self.system_skill = SystemSkill(assistant)
+        self.clipboard_skill = ClipboardSkill(assistant)
+        self.webcam_skill = WebcamSkill(assistant)
 
     def hello(self):
         self.assistant_skill.hello()
@@ -62,3 +66,12 @@ class SkillManager:
 
     def uptime(self):
         self.system_skill.uptime()
+
+    def copy_to_clipboard(self, text):
+        self.clipboard_skill.copy(text)
+
+    def show_clipboard(self):
+        self.clipboard_skill.clipboard()
+
+    def capture_photo(self):
+        self.webcam_skill.capture_photo()

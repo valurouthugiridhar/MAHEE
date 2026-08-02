@@ -12,6 +12,8 @@ from voice.speaker import Speaker
 from core.skill_manager import SkillManager
 from modules.system import SystemModule
 from modules.screenshot import ScreenshotModule
+from modules.clipboard import ClipboardModule
+from modules.webcam import WebcamModule
 
 class MAHEEAssistant:
     """
@@ -45,6 +47,9 @@ class MAHEEAssistant:
         self.skill_manager = SkillManager(self)
         self.system = SystemModule()
         self.screenshot = ScreenshotModule()
+        self.clipboard = ClipboardModule()
+        self.webcam = WebcamModule()
+        
 
     def startup_banner(self):
 

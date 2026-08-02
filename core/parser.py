@@ -15,6 +15,16 @@ class CommandParser:
         "save screen" 
     }
 
+    WEBCAM = {
+        "take photo",
+        "capture photo",
+        "take selfie",
+        "camera photo" , 
+        "get me a pic " ,
+        "have a photo " , 
+        "have a pic "
+    }
+
 
     GREETINGS = {
         "hello",
@@ -252,7 +262,25 @@ class CommandParser:
 
             self.assistant.skill_manager.take_screenshot()
 
+        elif command.startswith("copy "):
+            text = command[5:].strip()
+
+            if text:
+                self.assistant.skill_manager.copy_to_clipboard(text)
+            else:
+                self.assistant.speak("Please provide some text to copy.")
+
+            return
+
+        elif command == "clipboard":
+            self.assistant.skill_manager.show_clipboard()
+            return
+
+        elif command in self.WEBCAM:
+
+            self.assistant.skill_manager.capture_photo()
+
         else:
 
-            self.assistant.speak("Sorry, I don't understand.")
+            self.assistant.speak("repeat again!")
 
